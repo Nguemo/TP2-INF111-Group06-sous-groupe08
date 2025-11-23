@@ -47,7 +47,11 @@ public class EcouteurMenuPrincipal implements ActionListener {
                             JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
                     if (res == JOptionPane.OK_OPTION){
                         clientChat.deconnecter();
+                        //notification observateur de la deconnexion
+                        clientChat.notifierObservateurs();
+
                     }
+
                     break;
                 case "CONFIGURER":
                     PanneauConfigServeur pcs = new PanneauConfigServeur(clientChat.getAdrServeur(),clientChat.getPortServeur());

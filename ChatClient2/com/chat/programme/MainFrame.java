@@ -4,13 +4,10 @@ import com.chat.client.Client;
 import com.chat.client.ClientChat;
 import com.chat.client.GestionnaireEvenementClient2;
 import com.chat.commun.evenement.GestionnaireEvenement;
-import com.chat.tictactoe.EtatPartieTicTacToe;
 import controleur.EcouteurMenuPrincipal;
 import observer.Observable;
 import observer.Observateur;
-import vue.FenetreTicTacToe;
 import vue.PanneauPrincipal;
-import vue.PanneauTicTacToe;
 
 import javax.swing.*;
 import java.awt.*;
@@ -42,7 +39,7 @@ public class MainFrame extends JFrame implements Runnable, Observateur {
     private void configurerFenetrePrincipale() {
         //Configuration de la fenêtre
         this.setSize(1400,900);
-        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+       setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
     }
 
     private void initialiserComposants() {
@@ -77,7 +74,7 @@ public class MainFrame extends JFrame implements Runnable, Observateur {
         mDemarrer.addSeparator();
         mDemarrer.add(miQuitter);
 
-        miDeconnecter.setEnabled(false);
+       miDeconnecter.setEnabled(client.isConnecte());
 
         JMenuBar mb = new JMenuBar();
         mb.add(mDemarrer);
@@ -95,7 +92,10 @@ public class MainFrame extends JFrame implements Runnable, Observateur {
     public void seMettreAJour(Observable observable) {
         if (observable instanceof Client) {
             Client client = (Client)observable;
-            if (!client.isConnecte()) {
+            boolean estConnecte = client.isConnecte();
+            miConnecter.setEnabled(!estConnecte);
+            miDeconnecter.setEnabled(estConnecte);
+            if (!estConnecte) {
                 this.setTitle(TITRE);
                 this.panneauPrincipal.setVisible(false);
                 panneauPrincipal.vider();

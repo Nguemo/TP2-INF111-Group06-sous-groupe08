@@ -15,6 +15,8 @@ public class PanneauChat extends JPanel {
 
     public PanneauChat() {
         //à compléter.
+        zoneChat = new JTextArea();
+        champDeSaisie = new JTextField();
     }
 
     public void ajouter(String msg) {

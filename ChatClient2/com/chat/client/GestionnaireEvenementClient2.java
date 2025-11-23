@@ -57,6 +57,10 @@ public class GestionnaireEvenementClient2 implements GestionnaireEvenement {
                             if (!"".equals(alias.trim())) {
                                 client.envoyer(alias);
                                 client.setAlias(alias);
+                                //Mise à jour de la connexion
+                                client.setConnecte(true);
+                                //Notification de observateur pour la connexion
+                                client.notifierObservateurs();
                                 termine = true;
                             }
                         } else {

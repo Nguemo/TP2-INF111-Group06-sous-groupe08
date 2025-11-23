@@ -28,7 +28,7 @@ public class PanneauTicTacToe extends JPanel {
                     boutons[i][j].setIcon(ServiceImages.getIconePourSymbole(etatPlateau[i][j]));
             }
         //Connecter l'observateur sur l'observable :
-        //EtatPartieTicTacToe.ajouterObservateur(this);
+        //partie.ajouterObservateur(this);
     }
     public void setEcouteurTicTacToe(ActionListener ecouteurTicTacToe) {
         this.ecouteurTicTacToe = ecouteurTicTacToe;

@@ -21,7 +21,7 @@ public class PanneauPrincipal  extends JPanel {
     private ClientChat clientChat;
     private DefaultListModel<String> connectes;
     private JList<String> jlConnectes;
-    private PanneauChat panneauChatPublic;
+    private PanneauChat panneauChatPublic ;
     private PanneauInvitations panneauInvitations;
     private JDesktopPane bureau;
     private Map<String, PanneauChatPrive> panneauxPrives;
