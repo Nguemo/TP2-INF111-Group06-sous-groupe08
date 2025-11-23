@@ -1,0 +1,33 @@
+# ----------------------------------------------------------------------
+# Fichiers et répertoires générés par l'IDE (IntelliJ IDEA)
+# ----------------------------------------------------------------------
+.idea/
+*.iml
+
+# Répertoire de sortie pour la compilation d'IntelliJ
+out/
+
+# ----------------------------------------------------------------------
+# Fichiers générés par la compilation Java
+# ----------------------------------------------------------------------
+# Fichiers de classes
+*.class
+
+# Fichiers d'archives (JAR, WAR, etc.)
+*.jar
+*.war
+*.zip
+
+# ----------------------------------------------------------------------
+# Documentation et Rapports
+# ----------------------------------------------------------------------
+# Répertoire de Javadoc généré (basé sur votre structure)
+/docs/
+
+# Rapports de tests
+/test-results/
+
+# ----------------------------------------------------------------------
+# Système d'exploitation (Mac/Linux)
+# ----------------------------------------------------------------------
+.DS_Store
