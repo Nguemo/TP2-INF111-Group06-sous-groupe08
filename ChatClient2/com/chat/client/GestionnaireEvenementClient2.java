@@ -5,6 +5,7 @@ import com.chat.commun.evenement.GestionnaireEvenement;
 import com.chat.commun.net.Connexion;
 import com.chat.tictactoe.EtatPartieTicTacToe;
 import com.chat.programme.MainFrame;
+import controleur.EcouteurTicTacToe;
 import vue.FenetreTicTacToe;
 import vue.PanneauPrincipal;
 import vue.PanneauTicTacToe;
@@ -145,16 +146,23 @@ public class GestionnaireEvenementClient2 implements GestionnaireEvenement {
                     break;
                 case "TTTOK":
                     arg = evenement.getArgument();
-                    str = arg.substring(arg.indexOf(" ")+1);
-                    arg = arg.substring(0,arg.indexOf(" "));
+                    str = arg.substring(arg.indexOf(" ") + 1); // Symbole du joueur
+                    arg = arg.substring(0, arg.indexOf(" "));  // Alias de l'adversaire
                     client.nouvellePartie();
-                    System.out.println("Partie d'échecs démarrée avec "+arg+". Votre couleur est : "+str);
+                    System.out.println("Partie d'échecs démarrée avec " + arg + ". Votre couleur est : " + str);
                     System.out.println(client.getEtatPartieEchecs());
-                    PanneauTicTacToe panneauTicTacToe = new PanneauTicTacToe(client.getEtatPartieEchecs());
-                    //à compléter
 
-                    panneauPrincipal.setFenetreTicTacToe(arg,fenetreTicTacToe);
+                    PanneauTicTacToe panneauTicTacToe = new PanneauTicTacToe(client.getEtatPartieEchecs());
+
+                    EcouteurTicTacToe ecouteurTicTacToe = new EcouteurTicTacToe(client, str.charAt(0));
+                    panneauTicTacToe.setEcouteurTicTacToe(ecouteurTicTacToe);
+
+                    fenetreTicTacToe = new FenetreTicTacToe(panneauTicTacToe, "Vous (" + str + ") contre " + arg);
+                    fenetreTicTacToe.setVisible(true);
+
+                    panneauPrincipal.setFenetreTicTacToe(arg, fenetreTicTacToe);
                     break;
+
                 case "INVALID":
                     System.out.println(evenement.getArgument());
                     fenetreTicTacToe=panneauPrincipal.getFenetreTicTacToe();

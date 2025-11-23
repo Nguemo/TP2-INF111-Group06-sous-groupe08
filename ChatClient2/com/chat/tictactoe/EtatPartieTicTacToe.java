@@ -1,35 +1,47 @@
 package com.chat.tictactoe;
 
-public class EtatPartieTicTacToe {
+import observer.Observable;
+
+public class EtatPartieTicTacToe extends Observable {
     private char[][] etatPlateau = new char[3][3];
 
     public EtatPartieTicTacToe() {
         etatPlateau = new char[][]{
-                {'.','.','.'},
-                {'.','.','.'},
-                {'.','.','.'}
+                {'.', '.', '.'},
+                {'.', '.', '.'},
+                {'.', '.', '.'}
         };
     }
+
+    /**
+     * Traite un coup re√ßu du serveur.
+     * Format : "X 2 1" (symbole ligne colonne)
+     * @param strCoup coup √† jouer
+     * @return true si le coup est valide et jou√©, false sinon
+     */
     public boolean coup(String strCoup) {
-        boolean res = false;
-        //‡ complÈter
+        try {
+            String[] parts = strCoup.split(" ");
+            if (parts.length != 3) return false;
 
-        return res;
-    }
+            char symbole = parts[0].charAt(0);
+            int ligne = Integer.parseInt(parts[1]);
+            int colonne = Integer.parseInt(parts[2]);
 
-    @Override
-    public String toString() {
-        String s = "";
-        for (byte i=0;i<8;i++) {
-            s+=(byte)(8-i)+" ";
-            for (int j=0;j<8;j++)
-                s+=((etatPlateau[i][j]==' ')?".": etatPlateau[i][j])+" ";
-            s+="\n";
+            if (ligne < 0 || ligne > 2 || colonne < 0 || colonne > 2) return false;
+
+            if (etatPlateau[ligne][colonne] != '.') return false;
+
+            etatPlateau[ligne][colonne] = symbole;
+
+            notifierObservateurs();
+
+            return true;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
         }
-        s+="  ";
-        for (char j='a';j<='h';j++)
-            s+=j+" ";
-        return s;
     }
 
     public char[][] getEtatPlateau() {
@@ -38,5 +50,17 @@ public class EtatPartieTicTacToe {
 
     public void setEtatPlateau(char[][] etatPlateau) {
         this.etatPlateau = etatPlateau;
+        notifierObservateurs();
+    }
+
+    @Override
+    public String toString() {
+        String s = "";
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++)
+                s += (etatPlateau[i][j] == '.' ? "." : etatPlateau[i][j]) + " ";
+            s += "\n";
+        }
+        return s;
     }
 }
