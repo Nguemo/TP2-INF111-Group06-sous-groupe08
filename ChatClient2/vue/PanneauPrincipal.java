@@ -3,6 +3,7 @@ package vue;
 import com.chat.client.ClientChat;
 import controleur.EcouteurChatPrive;
 import controleur.EcouteurChatPublic;
+import controleur.EcouteurInvitations;
 import controleur.EcouteurListeConnectes;
 
 import javax.swing.*;
@@ -49,6 +50,9 @@ public class PanneauPrincipal  extends JPanel {
 
         //Enregistrement de l'écouteur de souris:
         jlConnectes.addMouseListener(new EcouteurListeConnectes(clientChat,jlConnectes));
+
+        EcouteurInvitations ecouteurInvitations = new EcouteurInvitations(clientChat,panneauInvitations);
+        panneauInvitations.setEcouteur(ecouteurInvitations);
 
         //Le bureau :
         bureau = new JDesktopPane();
