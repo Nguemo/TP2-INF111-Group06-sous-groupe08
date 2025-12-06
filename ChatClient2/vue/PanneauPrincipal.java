@@ -48,7 +48,7 @@ public class PanneauPrincipal  extends JPanel {
         jlConnectes.setPreferredSize(new Dimension(150,500));
 
         //Enregistrement de l'écouteur de souris:
-        jlConnectes.addMouseListener(new EcouteurListeConnectes(clientChat));
+        jlConnectes.addMouseListener(new EcouteurListeConnectes(clientChat,jlConnectes));
 
         //Le bureau :
         bureau = new JDesktopPane();
