@@ -1,6 +1,7 @@
 package vue;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionListener;
 
 /**
@@ -10,17 +11,37 @@ import java.awt.event.ActionListener;
  * @since 2023-11-01
  */
 public class PanneauChatPrive extends PanneauChat {
-    private JButton bAccepterOuInviter, bRefuser;
+    private JButton bAccepterOuInviter,bInviter, bRefuser;
     private FenetreTicTacToe fenetreTicTacToe;
     public PanneauChatPrive() {
+        super(); // constructeur de PanneauChat
         bAccepterOuInviter = new JButton("Inviter TTT");
         bRefuser = new JButton("Refuser");
 
         bAccepterOuInviter.setActionCommand("ACCEPTER");
         bRefuser.setActionCommand("REFUSER");
 
+        // Création des boutons
+        bInviter = new JButton("Inviter Tic-Tac-Toe");
+        bRefuser = new JButton("Refuser");
+        bRefuser.setVisible(false); // caché pour le moment
+        // Panel pour les boutons
+        JPanel pNord = new JPanel();
+        pNord.add(bInviter);
+        pNord.add(bRefuser);
+
+        // Ajouter le panel en haut
+        this.add(pNord, BorderLayout.NORTH);
+
         //à compléter
 
+    }
+    public JButton getBtnInviter() {
+        return bInviter;
+    }
+
+    public JButton getBtnRefuser() {
+        return bRefuser;
     }
     @Override
     public void setEcouteur(ActionListener ecouteur) {
