@@ -23,33 +23,44 @@ public class  EcouteurChatPrive extends EcouteurChatPublic {
 
     @Override
     public void actionPerformed(ActionEvent evt) {
-        // 1. Gestion du champ texte (comme dans chat public)
-        super.actionPerformed(evt);
+        Object source = evt.getSource();
 
-        // 2. Gestion des boutons Tic-Tac-Toe
-        if (evt.getSource() instanceof JButton) {
-            JButton bouton = (JButton) evt.getSource();
-            String cmd = bouton.getText();
+        // --- Gestion des boutons Tic-Tac-Toe ---
+        if (source instanceof JButton && panneauChat instanceof PanneauChatPrive) {
+            JButton bouton = (JButton) source;
+            PanneauChatPrive panneauPrive = (PanneauChatPrive) panneauChat;
 
-            switch (cmd) {
-                case "Inviter Tic-Tac-Toe":
-                    // Envoyer commande INVITE au serveur avec l’alias du destinataire
-                    clientChat.envoyer("INVITE_TTT " + alias);
+            if (bouton == panneauPrive.getBtnInviter()) {
+                // Inviter ou accepter la partie
+                clientChat.envoyer("TTT " + alias);
+                panneauPrive.getBtnRefuser().setVisible(true); // montrer le bouton refuser
+            } else if (bouton == panneauPrive.getBtnRefuser()) {
+                // Refuser la partie
+                clientChat.envoyer("DECLINE " + alias);
+                panneauPrive.invitationAJouerAnnulee(); // réinitialiser les boutons
+            }
+            return; // boutons gérés → sortir
+        }
 
-                    // Afficher le bouton "Refuser" si besoin
-                    if (panneauChat instanceof PanneauChatPrive) {
-                        ((PanneauChatPrive) panneauChat).getBtnRefuser().setVisible(true);
-                    }
+        // --- Gestion du champ texte ---
+        if (source instanceof JTextField) {
+            JTextField champ = (JTextField) source;
+            String texte = champ.getText().trim();
+            if (texte.isEmpty()) return;
+
+            switch (texte.toUpperCase()) {
+                case "QUIT":
+                    clientChat.envoyer("QUIT " + alias);
                     break;
-
-                case "Refuser":
-                    // Envoyer commande REFUSE_TTT au serveur
-                    clientChat.envoyer("REFUSE_TTT " + alias);
-
-                    // Cacher le bouton Refuser après action
-                    bouton.setVisible(false);
+                case "ABANDON":
+                    clientChat.envoyer("ABANDON " + alias);
+                    break;
+                default:
+                    clientChat.envoyer("PRV " + alias + " " + texte);
                     break;
             }
+
+            champ.setText(""); // vider le champ après envoi
         }
     }
 

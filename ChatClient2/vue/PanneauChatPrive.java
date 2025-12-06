@@ -49,11 +49,16 @@ public class PanneauChatPrive extends PanneauChat {
         bAccepterOuInviter.addActionListener(ecouteur);
         bRefuser.addActionListener(ecouteur);
     }
+    // Méthode appelée lorsqu'une invitation à jouer est reçue
     public void invitationAJouerRecue() {
-        //à compléter
+        bInviter.setText("Accepter"); // changer le texte du premier bouton
+        bRefuser.setVisible(true);     // afficher le bouton Refuser
     }
+
+    // Méthode appelée lorsqu'une invitation est annulée ou terminée
     public void invitationAJouerAnnulee() {
-        //à compléter
+        bInviter.setText("Inviter TTT"); // remettre le texte du premier bouton
+        bRefuser.setVisible(false);       // cacher le bouton Refuser
     }
 
     public void setFenetreJeu(FenetreTicTacToe fenetreTicTacToe) {
