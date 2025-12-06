@@ -26,6 +26,7 @@ public class PanneauPrincipal  extends JPanel {
     private PanneauInvitations panneauInvitations;
     private JDesktopPane bureau;
     private Map<String, PanneauChatPrive> panneauxPrives;
+    private JTabbedPane ongletsChatsPrives;
 
     public PanneauPrincipal(ClientChat clientChat) {
         this.clientChat = clientChat;
@@ -53,6 +54,9 @@ public class PanneauPrincipal  extends JPanel {
 
         EcouteurInvitations ecouteurInvitations = new EcouteurInvitations(clientChat,panneauInvitations);
         panneauInvitations.setEcouteur(ecouteurInvitations);
+
+        // Onglets pour chats privés
+        ongletsChatsPrives = new JTabbedPane();
 
         //Le bureau :
         bureau = new JDesktopPane();
@@ -118,6 +122,28 @@ public class PanneauPrincipal  extends JPanel {
         String message = alias+">>"+msg;
         System.out.println("PRIVÉ : "+alias+">>"+msg);
         //à compléter
+        // Vérifie si le panneau privé existe
+        PanneauChatPrive panneauPrive = panneauxPrives.get(alias);
+        if (panneauPrive != null) {
+            // Ajoute le message dans le panneau privé existant
+            panneauPrive.ajouter(message);
+        } else {
+            // Crée un nouveau panneau si nécessaire
+            PanneauChatPrive nouveauChat = new PanneauChatPrive();
+            nouveauChat.ajouter(message);
+            panneauxPrives.put(alias, nouveauChat);
+
+            // Ajoute le panneau dans l'interface graphique (onglet)
+            ajouterOngletChatPrive(alias, nouveauChat);
+        }
+    }
+
+    public void ajouterOngletChatPrive(String alias, PanneauChatPrive panneau) {
+        if (!panneauxPrives.containsKey(alias)) {
+            panneauxPrives.put(alias, panneau);
+            ongletsChatsPrives.addTab(alias, panneau);
+            ongletsChatsPrives.setSelectedComponent(panneau); // sélectionner le nouvel onglet
+        }
     }
 
     public void inviteTicTacToe(String alias) {
