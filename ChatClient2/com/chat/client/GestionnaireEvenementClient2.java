@@ -6,10 +6,14 @@ import com.chat.commun.net.Connexion;
 import com.chat.tictactoe.EtatPartieTicTacToe;
 import com.chat.programme.MainFrame;
 import vue.FenetreTicTacToe;
+import vue.PanneauChatPrive;
 import vue.PanneauPrincipal;
 import vue.PanneauTicTacToe;
 
 import javax.swing.*;
+import java.util.HashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class GestionnaireEvenementClient2 implements GestionnaireEvenement {
     private ClientChat client;
@@ -36,6 +40,8 @@ public class GestionnaireEvenementClient2 implements GestionnaireEvenement {
         EtatPartieTicTacToe etat;
         MainFrame fenetre;
         FenetreTicTacToe fenetreTicTacToe = null;
+
+
 
         if (source instanceof Connexion) {
             cnx = (Connexion) source;
@@ -105,12 +111,27 @@ public class GestionnaireEvenementClient2 implements GestionnaireEvenement {
                     alias = evenement.getArgument();
                     panneauPrincipal.ajouterInvitationRecue(alias);
                     break;
+
                 case "JOINOK":
-                    arg = evenement.getArgument();
-                    panneauPrincipal.creerFenetreSalonPrive(arg);
-                    System.out.println(arg + " Vous êtes en chat privé avec "+arg+" (PRV alias msg pour lui envoyer " +
-                            "un message en privé)");
+                   arg = evenement.getArgument();
+
+                    PanneauChatPrive panneau = panneauPrincipal.getPanneauxPrives().get(arg);
+                    if (panneau == null) {
+                        // Crée le panneau s’il n’existe pas
+                        panneau = new PanneauChatPrive();
+                        panneauPrincipal.getPanneauxPrives().put(arg, panneau);
+
+                        // Crée une nouvelle fenêtre interne pour ce panneau
+                        panneauPrincipal.creerFenetreSalonPrive(arg, panneau);
+
+                        System.out.println(arg + " Vous êtes en chat privé avec " + arg +
+                                " (PRV alias msg pour lui envoyer un message en privé)");
+                    } else {
+                        // Si le panneau existe déjà, on peut juste mettre la fenêtre en avant
+                        panneauPrincipal.afficherFenetreExistante(arg);
+                    }
                     break;
+
                 case "PRV":
                     arg = evenement.getArgument();
                     i = arg.indexOf(' ');

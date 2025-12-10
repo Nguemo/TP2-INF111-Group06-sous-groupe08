@@ -26,7 +26,7 @@ public class PanneauPrincipal  extends JPanel {
     private PanneauInvitations panneauInvitations;
     private JDesktopPane bureau;
     private Map<String, PanneauChatPrive> panneauxPrives;
-    private JTabbedPane ongletsChatsPrives;
+    private int decalageFenetre = 0;
 
     public PanneauPrincipal(ClientChat clientChat) {
         this.clientChat = clientChat;
@@ -55,9 +55,6 @@ public class PanneauPrincipal  extends JPanel {
         EcouteurInvitations ecouteurInvitations = new EcouteurInvitations(clientChat,panneauInvitations);
         panneauInvitations.setEcouteur(ecouteurInvitations);
 
-        // Onglets pour chats privés
-        ongletsChatsPrives = new JTabbedPane();
-
         //Le bureau :
         bureau = new JDesktopPane();
         bureau.setBackground(Color.lightGray);
@@ -69,6 +66,11 @@ public class PanneauPrincipal  extends JPanel {
         jsp1.setDividerLocation(300);
         this.add(jsp1, BorderLayout.CENTER);
     }
+
+    public Map<String, PanneauChatPrive> getPanneauxPrives() {
+        return panneauxPrives;
+    }
+
 
     public void ajouterMessage(String msg) {
         this.panneauChatPublic.ajouter(msg);
@@ -102,20 +104,49 @@ public class PanneauPrincipal  extends JPanel {
      *
      * @param alias
      */
-    public void creerFenetreSalonPrive(String alias) {
+    public void creerFenetreSalonPrive(String alias,PanneauChatPrive panneauChatPrive) {
         JInternalFrame iFrame = new JInternalFrame(alias);
-        PanneauChatPrive pc = new PanneauChatPrive();
+        // Associe l’écouteur au panneau
+        panneauChatPrive.setEcouteur(new EcouteurChatPrive(alias, this.clientChat, panneauChatPrive));
         this.retirerInvitationRecue(alias);
 
-        pc.setEcouteur(new EcouteurChatPrive(alias,this.clientChat,pc));
-
-        panneauxPrives.put(alias,pc);
-
-        iFrame.add(pc);
         iFrame.setSize(200,200);
         iFrame.setResizable(true);
         iFrame.setVisible(true);
+
+        // Positionne la fenêtre avec un léger décalage
+        iFrame.setLocation(30 + decalageFenetre, 30 + decalageFenetre);
+        decalageFenetre += 30; // Décale la prochaine fenêtre pour ne pas superposer
+
+
+        // Ajoute le panneau à la fenêtre
+        iFrame.add(panneauChatPrive);
+
+        // Ajoute la fenêtre au bureau
         bureau.add(iFrame);
+
+        try {
+            iFrame.setSelected(true); // met la fenêtre en avant
+        } catch (java.beans.PropertyVetoException e) {
+            e.printStackTrace();
+        }
+
+        // Stocke la référence de la fenêtre si tu veux gérer les fenêtres existantes
+        panneauxPrives.put(alias, panneauChatPrive);
+    }
+
+    public void afficherFenetreExistante(String alias) {
+        for (JInternalFrame frame : bureau.getAllFrames()) {
+            if (frame.getTitle().equals(alias)) {
+                try {
+                    frame.setIcon(false); // déminimise si besoin
+                    frame.setSelected(true); // met au premier plan
+                } catch (java.beans.PropertyVetoException e) {
+                    e.printStackTrace();
+                }
+                break;
+            }
+        }
     }
 
     public void ajouterMessagePrive(String alias, String msg) {
@@ -133,16 +164,9 @@ public class PanneauPrincipal  extends JPanel {
             nouveauChat.ajouter(message);
             panneauxPrives.put(alias, nouveauChat);
 
-            // Ajoute le panneau dans l'interface graphique (onglet)
-            ajouterOngletChatPrive(alias, nouveauChat);
-        }
-    }
+            // Creation nouvelle fenetre
+            creerFenetreSalonPrive(alias,nouveauChat);
 
-    public void ajouterOngletChatPrive(String alias, PanneauChatPrive panneau) {
-        if (!panneauxPrives.containsKey(alias)) {
-            panneauxPrives.put(alias, panneau);
-            ongletsChatsPrives.addTab(alias, panneau);
-            ongletsChatsPrives.setSelectedComponent(panneau); // sélectionner le nouvel onglet
         }
     }
 
