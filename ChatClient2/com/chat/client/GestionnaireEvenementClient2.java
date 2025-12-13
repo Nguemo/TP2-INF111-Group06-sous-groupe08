@@ -5,6 +5,7 @@ import com.chat.commun.evenement.GestionnaireEvenement;
 import com.chat.commun.net.Connexion;
 import com.chat.tictactoe.EtatPartieTicTacToe;
 import com.chat.programme.MainFrame;
+import controleur.EcouteurTicTacToe; // --- IMPORT AJOUTÉ ---
 import vue.FenetreTicTacToe;
 import vue.PanneauPrincipal;
 import vue.PanneauTicTacToe;
@@ -145,15 +146,24 @@ public class GestionnaireEvenementClient2 implements GestionnaireEvenement {
                     break;
                 case "TTTOK":
                     arg = evenement.getArgument();
-                    str = arg.substring(arg.indexOf(" ")+1);
-                    arg = arg.substring(0,arg.indexOf(" "));
-                    client.nouvellePartie();
-                    System.out.println("Partie d'échecs démarrée avec "+arg+". Votre couleur est : "+str);
-                    System.out.println(client.getEtatPartieEchecs());
-                    PanneauTicTacToe panneauTicTacToe = new PanneauTicTacToe(client.getEtatPartieEchecs());
-                    //à compléter
+                    // AJOUT DE .trim() ICI pour nettoyer les espaces invisibles !
+                    str = arg.substring(arg.indexOf(" ") + 1).trim();
+                    arg = arg.substring(0, arg.indexOf(" ")).trim();
 
-                    panneauPrincipal.setFenetreTicTacToe(arg,fenetreTicTacToe);
+                    client.nouvellePartie();
+                    System.out.println("Partie démarrée avec " + arg + ". Symbole: " + str);
+
+                    PanneauTicTacToe panneauTicTacToe = new PanneauTicTacToe(client.getEtatPartieEchecs());
+
+                    // On remet le constructeur AVEC le symbole (str)
+                    EcouteurTicTacToe ecouteurTTT = new EcouteurTicTacToe(client, str);
+                    panneauTicTacToe.setEcouteurTicTacToe(ecouteurTTT);
+
+                    String titre = "Vous (" + str + ") contre " + arg;
+                    fenetreTicTacToe = new FenetreTicTacToe(panneauTicTacToe, titre);
+
+                    fenetreTicTacToe.setVisible(true);
+                    panneauPrincipal.setFenetreTicTacToe(arg, fenetreTicTacToe);
                     break;
                 case "INVALID":
                     System.out.println(evenement.getArgument());

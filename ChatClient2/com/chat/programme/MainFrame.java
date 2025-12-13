@@ -95,7 +95,20 @@ public class MainFrame extends JFrame implements Runnable, Observateur {
     public void seMettreAJour(Observable observable) {
         if (observable instanceof Client) {
             Client client = (Client)observable;
-            if (!client.isConnecte()) {
+
+            if (client.isConnecte()) {
+                // on geres les menus quand on est connecté
+                miConnecter.setEnabled(false);   // désactivation "Se connecter"
+                miDeconnecter.setEnabled(true);  // activation "Se déconnecter"
+
+                // On affiche le panneau principal
+                this.panneauPrincipal.setVisible(true);
+            } else {
+                // on geres les menus quand on est déconnecté
+                miConnecter.setEnabled(true);    // On active "Se connecter"
+                miDeconnecter.setEnabled(false); // On désactive "Se déconnecter"
+
+                // On cache le panneau principal
                 this.setTitle(TITRE);
                 this.panneauPrincipal.setVisible(false);
                 panneauPrincipal.vider();

@@ -12,7 +12,22 @@ public class PanneauConfigServeur extends JPanel {
     private JTextField txtAdrServeur, txtNumPort;
 
     public PanneauConfigServeur(String adr, int port) {
-        //à compléter
+        // alignement  des les champs
+        this.setLayout(new java.awt.GridLayout(2, 2, 5, 5));
+
+        // Création des étiquettes
+        JLabel lblAdr = new JLabel("Adresse IP:");
+        JLabel lblPort = new JLabel("Port:");
+
+        // Initialisation des champs
+        txtAdrServeur = new JTextField(adr);
+        txtNumPort = new JTextField(String.valueOf(port));
+
+        // Ajout des composants dans l'ordre
+        this.add(lblAdr);
+        this.add(txtAdrServeur);
+        this.add(lblPort);
+        this.add(txtNumPort);
     }
     public String getAdresseServeur() {
         return txtAdrServeur.getText();

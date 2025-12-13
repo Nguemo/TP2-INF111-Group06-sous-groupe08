@@ -1,6 +1,7 @@
 package vue;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionListener;
 
 /**
@@ -12,6 +13,7 @@ import java.awt.event.ActionListener;
 public class PanneauChatPrive extends PanneauChat {
     private JButton bAccepterOuInviter, bRefuser;
     private FenetreTicTacToe fenetreTicTacToe;
+
     public PanneauChatPrive() {
         bAccepterOuInviter = new JButton("Inviter TTT");
         bRefuser = new JButton("Refuser");
@@ -19,20 +21,36 @@ public class PanneauChatPrive extends PanneauChat {
         bAccepterOuInviter.setActionCommand("ACCEPTER");
         bRefuser.setActionCommand("REFUSER");
 
-        //à compléter
+        // Création d'un panneau au nord pour les boutons de jeu
+        JPanel pNord = new JPanel();
+        pNord.add(bAccepterOuInviter);
+        pNord.add(bRefuser);
 
+        // Ajout au panneau principal
+        this.add(pNord, BorderLayout.NORTH);
+
+        //bouton Refuser au départ
+        bRefuser.setVisible(false);
     }
+
     @Override
     public void setEcouteur(ActionListener ecouteur) {
         super.setEcouteur(ecouteur);
         bAccepterOuInviter.addActionListener(ecouteur);
         bRefuser.addActionListener(ecouteur);
     }
+
     public void invitationAJouerRecue() {
-        //à compléter
+        // On change le texte pour permettre d'accepter l'invitation
+        bAccepterOuInviter.setText("Accepter");
+        // On affiche le bouton pour refuser
+        bRefuser.setVisible(true);
     }
     public void invitationAJouerAnnulee() {
-        //à compléter
+        // On remet le texte par défaut
+        bAccepterOuInviter.setText("Inviter TTT");
+        // On cache le bouton Refuser
+        bRefuser.setVisible(false);
     }
 
     public void setFenetreJeu(FenetreTicTacToe fenetreTicTacToe) {

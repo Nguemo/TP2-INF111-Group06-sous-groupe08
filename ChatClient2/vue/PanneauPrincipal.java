@@ -3,6 +3,7 @@ package vue;
 import com.chat.client.ClientChat;
 import controleur.EcouteurChatPrive;
 import controleur.EcouteurChatPublic;
+import controleur.EcouteurInvitations; // IMPORT AJOUTÉ
 import controleur.EcouteurListeConnectes;
 
 import javax.swing.*;
@@ -37,17 +38,21 @@ public class PanneauPrincipal  extends JPanel {
 
         panneauInvitations = new PanneauInvitations();
 
+        //écouteur pour les invitations
+        EcouteurInvitations ecouteurInvitations = new EcouteurInvitations(clientChat, panneauInvitations);
+        panneauInvitations.setEcouteur(ecouteurInvitations);
+
         panneauxPrives = new HashMap<>();
 
         connectes = new DefaultListModel<>();
 
-        //Composant affichant la liste des connectés :
+        //afficher la liste des connectés :
         jlConnectes = new JList<>(connectes);
         jlConnectes.setSelectionMode(DefaultListSelectionModel.SINGLE_SELECTION);
         jlConnectes.setBorder(BorderFactory.createTitledBorder("Connectés"));
         jlConnectes.setPreferredSize(new Dimension(150,500));
 
-        //Enregistrement de l'écouteur de souris:
+        //écouteur de souris:
         jlConnectes.addMouseListener(new EcouteurListeConnectes(clientChat));
 
         //Le bureau :
@@ -69,7 +74,7 @@ public class PanneauPrincipal  extends JPanel {
         String[] membres = str.split(":");
         for (String s : membres) {
             System.out.println("Ajout connecte : "+s);
-            if (!s.equals(clientChat.getAlias())) //On n'affiche pas l'alias de l'utilisateur dans la liste.
+            if (!s.equals(clientChat.getAlias())) //On gere alias de l'utilisateur dans la liste.
                 connectes.addElement(s);
         }
     }
@@ -89,8 +94,8 @@ public class PanneauPrincipal  extends JPanel {
     }
 
     /**
-     *  Créer une fenêtre interne JInternalFrame dans le bureau de titre alias
-     *  etcontenant un panneau de chat, permettant de chatter avec alias
+     * Créer une fenêtre interne JInternalFrame dans le bureau de titre alias
+     * etcontenant un panneau de chat, permettant de chatter avec alias
      *
      * @param alias
      */
@@ -113,7 +118,13 @@ public class PanneauPrincipal  extends JPanel {
     public void ajouterMessagePrive(String alias, String msg) {
         String message = alias+">>"+msg;
         System.out.println("PRIVÉ : "+alias+">>"+msg);
-        //à compléter
+        // On récupère le panneau privé correspondant à l'alias
+        PanneauChatPrive pc = panneauxPrives.get(alias);
+
+        // Si le panneau existe, on ajoute le message
+        if (pc != null) {
+            pc.ajouter(message);
+        }
     }
 
     public void inviteTicTacToe(String alias) {
@@ -168,5 +179,4 @@ public class PanneauPrincipal  extends JPanel {
         }
         return null;
     }
-
 }
