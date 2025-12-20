@@ -11,21 +11,14 @@ import java.awt.event.ActionListener;
  * @since 2023-11-01
  */
 public class PanneauChatPrive extends PanneauChat {
-    private JButton bAccepterOuInviter,bInviter, bRefuser;
+    private JButton bInviter, bRefuser;
     private FenetreTicTacToe fenetreTicTacToe;
     public PanneauChatPrive() {
         super(); // constructeur de PanneauChat
-        bAccepterOuInviter = new JButton("Inviter TTT");
+        bInviter = new JButton("Inviter TTT");
         bRefuser = new JButton("Refuser");
+        bRefuser.setVisible(false);
 
-        bAccepterOuInviter.setActionCommand("ACCEPTER");
-        bRefuser.setActionCommand("REFUSER");
-
-        // Création des boutons
-        bInviter = new JButton("Inviter Tic-Tac-Toe");
-        bRefuser = new JButton("Refuser");
-        bRefuser.setVisible(false); // caché pour le moment
-        // Panel pour les boutons
         JPanel pNord = new JPanel();
         pNord.add(bInviter);
         pNord.add(bRefuser);
@@ -46,7 +39,7 @@ public class PanneauChatPrive extends PanneauChat {
     @Override
     public void setEcouteur(ActionListener ecouteur) {
         super.setEcouteur(ecouteur);
-        bAccepterOuInviter.addActionListener(ecouteur);
+        bInviter.addActionListener(ecouteur);
         bRefuser.addActionListener(ecouteur);
     }
     // Méthode appelée lorsqu'une invitation à jouer est reçue

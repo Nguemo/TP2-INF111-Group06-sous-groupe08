@@ -12,7 +12,7 @@ public class EtatPartieTicTacToe {
     }
     public boolean coup(String strCoup) {
         boolean res = false;
-        //à compléter
+        //ï¿½ complï¿½ter
 
         return res;
     }

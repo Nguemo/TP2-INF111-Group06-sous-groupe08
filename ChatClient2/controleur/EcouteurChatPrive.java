@@ -5,6 +5,7 @@ import vue.PanneauChat;
 import vue.PanneauChatPrive;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 
 /**
@@ -24,22 +25,28 @@ public class  EcouteurChatPrive extends EcouteurChatPublic {
     @Override
     public void actionPerformed(ActionEvent evt) {
         Object source = evt.getSource();
+        System.out.println("Action reçue : " + source);
 
         // --- Gestion des boutons Tic-Tac-Toe ---
-        if (source instanceof JButton && panneauChat instanceof PanneauChatPrive) {
-            JButton bouton = (JButton) source;
-            PanneauChatPrive panneauPrive = (PanneauChatPrive) panneauChat;
+        if (source instanceof JButton) {
 
-            if (bouton == panneauPrive.getBtnInviter()) {
-                // Inviter ou accepter la partie
-                clientChat.envoyer("TTT " + alias);
-                panneauPrive.getBtnRefuser().setVisible(true); // montrer le bouton refuser
-            } else if (bouton == panneauPrive.getBtnRefuser()) {
-                // Refuser la partie
-                clientChat.envoyer("DECLINE " + alias);
-                panneauPrive.invitationAJouerAnnulee(); // réinitialiser les boutons
+            JButton bouton = (JButton) source;
+
+            if (panneauChat instanceof PanneauChatPrive) {
+                PanneauChatPrive pc = (PanneauChatPrive) panneauChat;
+
+                if (source == pc.getBtnInviter()) {
+                    // Inviter OU accepter
+                    clientChat.envoyer("TTT " + alias);
+                    return;
+                }
+
+                if (source == pc.getBtnRefuser()) {
+                    clientChat.envoyer("DECLINE " + alias);
+                    pc.invitationAJouerAnnulee();
+                    return;
+                }
             }
-            return; // boutons gérés → sortir
         }
 
         // --- Gestion du champ texte ---
