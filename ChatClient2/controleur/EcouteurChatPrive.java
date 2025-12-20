@@ -57,6 +57,7 @@ public class  EcouteurChatPrive extends EcouteurChatPublic {
                     break;
                 default:
                     clientChat.envoyer("PRV " + alias + " " + texte);
+                    panneauChat.ajouter("MOI >> " + texte);
                     break;
             }
 

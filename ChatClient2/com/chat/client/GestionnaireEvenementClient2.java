@@ -123,6 +123,8 @@ public class GestionnaireEvenementClient2 implements GestionnaireEvenement {
 
                         // Crée une nouvelle fenêtre interne pour ce panneau
                         panneauPrincipal.creerFenetreSalonPrive(arg, panneau);
+                        //Attente synchronisation d'acceptation JOINOK
+                        client.notifierJoinTermine();
 
                         System.out.println(arg + " Vous êtes en chat privé avec " + arg +
                                 " (PRV alias msg pour lui envoyer un message en privé)");
@@ -146,6 +148,8 @@ public class GestionnaireEvenementClient2 implements GestionnaireEvenement {
                 case "DECLINE":
                     arg = evenement.getArgument();
                     panneauPrincipal.retirerInvitationRecue(arg);
+                    //Attente synchronisation de DECLINE
+                    client.notifierDeclineTermine();
                     break;
                 case "INV": //Le serveur a renvoyé la liste des invitations reçues
                     arg = evenement.getArgument();

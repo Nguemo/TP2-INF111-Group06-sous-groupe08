@@ -30,18 +30,23 @@ public class EcouteurInvitations implements ActionListener {
         Object source = e.getSource();
         if (source instanceof JButton) {
             String cmd = ((JButton) source).getActionCommand();
-            for (String alias : invitations) {
-                alias = alias.trim();
-                switch (cmd) {
-                    case "ACCEPTER":
-                        clientChat.envoyer("JOIN " + alias);
-                        break;
-                    case "REFUSER":
-                        clientChat.envoyer("DECLINE " + alias);
-                        break;
-                }
-                panneauInvitations.retirerInvitationRecue(alias);
-            }
+           new Thread(()->{
+               for (String alias : invitations) {
+                   alias = alias.trim();
+                   switch (cmd) {
+                       case "ACCEPTER":
+                           clientChat.envoyerJoinEtAttendre(alias);
+                           break;
+                       case "REFUSER":
+                           clientChat.envoyerDeclineEtAttendre(alias);
+                           break;
+                   }
+                   String aliasFinal = alias;
+                   SwingUtilities.invokeLater(()->{
+                       panneauInvitations.retirerInvitationRecue(aliasFinal);
+                   });
+               }
+           }).start() ;
         }
     }
 }

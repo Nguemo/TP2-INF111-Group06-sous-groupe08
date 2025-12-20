@@ -150,6 +150,7 @@ public class PanneauPrincipal  extends JPanel {
     }
 
     public void ajouterMessagePrive(String alias, String msg) {
+
         String message = alias+">>"+msg;
         System.out.println("PRIVÉ : "+alias+">>"+msg);
         //à compléter
@@ -158,9 +159,11 @@ public class PanneauPrincipal  extends JPanel {
         if (panneauPrive != null) {
             // Ajoute le message dans le panneau privé existant
             panneauPrive.ajouter(message);
+
         } else {
             // Crée un nouveau panneau si nécessaire
             PanneauChatPrive nouveauChat = new PanneauChatPrive();
+            // Ajouter le message au destinataire
             nouveauChat.ajouter(message);
             panneauxPrives.put(alias, nouveauChat);
 
