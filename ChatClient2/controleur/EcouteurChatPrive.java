@@ -25,7 +25,6 @@ public class  EcouteurChatPrive extends EcouteurChatPublic {
     @Override
     public void actionPerformed(ActionEvent evt) {
         Object source = evt.getSource();
-        System.out.println("Action reçue : " + source);
 
         // --- Gestion des boutons Tic-Tac-Toe ---
         if (source instanceof JButton) {
