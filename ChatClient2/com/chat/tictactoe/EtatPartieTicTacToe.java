@@ -24,13 +24,17 @@ public class EtatPartieTicTacToe extends Observable {
             String[] parts = strCoup.split(" ");
             if (parts.length != 3) return false;
 
-            char symbole = parts[0].charAt(0);
+            char symbole = parts[0].toUpperCase().charAt(0);
             int ligne = Integer.parseInt(parts[1]);
             int colonne = Integer.parseInt(parts[2]);
 
-            if (ligne < 0 || ligne > 2 || colonne < 0 || colonne > 2) return false;
+            if (ligne < 0 || ligne > 2 || colonne < 0 || colonne > 2) {
+                return false;
+            }
 
-            if (etatPlateau[ligne][colonne] != '.') return false;
+            if (etatPlateau[ligne][colonne] != '.' && etatPlateau[ligne][colonne] != ' ') {
+                return false;
+            }
 
             etatPlateau[ligne][colonne] = symbole;
 
@@ -38,8 +42,7 @@ public class EtatPartieTicTacToe extends Observable {
 
             return true;
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (NumberFormatException | NullPointerException e) {
             return false;
         }
     }

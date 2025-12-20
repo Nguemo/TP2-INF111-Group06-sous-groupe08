@@ -208,11 +208,17 @@ public class PanneauPrincipal  extends JPanel {
             }
         }
     }
-
-    public void setFenetreTicTacToe(String alias, FenetreTicTacToe fenetreTicTacToe) {
+    public void setFenetreTicTacToe(String alias, FenetreTicTacToe nouvelleFenetre) {
         PanneauChatPrive pcp = panneauxPrives.get(alias);
-        if (pcp != null)
-            pcp.setFenetreJeu(fenetreTicTacToe);
+        if (pcp != null) {
+            FenetreTicTacToe ancienneFenetre = pcp.getFenetreJeu();
+            if (nouvelleFenetre == null && ancienneFenetre != null) {
+                ancienneFenetre.setVisible(false);
+                ancienneFenetre.dispose();
+            }
+
+            pcp.setFenetreJeu(nouvelleFenetre);
+        }
     }
 
     public FenetreTicTacToe getFenetreTicTacToe() {
@@ -224,6 +230,17 @@ public class PanneauPrincipal  extends JPanel {
                 return fen;
         }
         return null;
+    }
+
+    public void fermerTouteFenetreTicTacToeActive() {
+        for (PanneauChatPrive pcp : panneauxPrives.values()) {
+            FenetreTicTacToe f = pcp.getFenetreJeu();
+            if (f != null) {
+                f.setVisible(false);
+                f.dispose();         // Détruit la fenêtre après le OK
+                pcp.setFenetreJeu(null);
+            }
+        }
     }
 
 }

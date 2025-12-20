@@ -2,6 +2,7 @@ package controleur;
 
 import com.chat.client.ClientChat;
 
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -18,16 +19,25 @@ public class EcouteurTicTacToe implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         try {
-            String cmd = e.getActionCommand();
+            // On récupère le bouton cliqué
+            Object source = e.getSource();
+            if (!(source instanceof JButton)) return;
 
-            int ligne = Integer.parseInt("" + cmd.charAt(0));
-            int colonne = Integer.parseInt("" + cmd.charAt(1));
+            JButton bouton = (JButton) source;
+            String cmd = bouton.getActionCommand();
 
-            String coup = "COUP " + symboleJoueur + " " + ligne + " " + colonne;
-            clientChat.envoyer(coup);
+            if (cmd != null && cmd.length() == 2) {
+                int ligne = Character.getNumericValue(cmd.charAt(0));
+                int colonne = Character.getNumericValue(cmd.charAt(1));
+                String messageCoup = "COUP " + symboleJoueur + " " + ligne + " " + colonne;
+
+                clientChat.envoyer(messageCoup + "\n");
+
+                bouton.setEnabled(false);
+            }
 
         } catch (Exception ex) {
-            ex.printStackTrace();
+            System.err.println("Erreur lors de l'envoi du coup : " + ex.getMessage());
         }
     }
 

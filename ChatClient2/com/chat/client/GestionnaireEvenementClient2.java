@@ -206,14 +206,21 @@ public class GestionnaireEvenementClient2 implements GestionnaireEvenement {
                     break;
                 case "TTT_END": //partie terminée
                     break;
+
                 case "ABANDON":
-                    arg = evenement.getArgument();
-                    fenetre = (MainFrame)panneauPrincipal.getTopLevelAncestor();
-                    JOptionPane.showMessageDialog(fenetre,arg+" a abandonné la partie d'échecs");
-                    System.out.println(evenement.getArgument());
-                    ((ClientChat)client).setEtatPartieEchecs(null);
-                    //On détruit la fenêtre de jeu d'échecs :
-                    panneauPrincipal.setFenetreTicTacToe(arg,null);
+                    String messageComplet = evenement.getArgument();
+
+                    String aliasDuMessage = messageComplet.split(" ")[0];
+
+                    ((ClientChat)client).notifierJoinTermine();
+
+                    SwingUtilities.invokeLater(() -> {
+
+                        JOptionPane.showMessageDialog(null, messageComplet);
+
+                        panneauPrincipal.fermerTouteFenetreTicTacToeActive();
+                        ((ClientChat)client).setEtatPartieEchecs(null);
+                    });
                     break;
                 /******************* TRAITEMENT PAR DÉFAUT *******************/
                 default:

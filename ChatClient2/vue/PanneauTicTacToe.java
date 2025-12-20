@@ -1,14 +1,12 @@
 package vue;
 
 import com.chat.tictactoe.EtatPartieTicTacToe;
-import controleur.EcouteurTicTacToe;
 import observer.Observable;
 import observer.Observateur;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.util.Observer;
 
 public class PanneauTicTacToe extends JPanel implements Observateur {
     private JButton[][] boutons = new JButton[3][3];
@@ -48,15 +46,21 @@ public class PanneauTicTacToe extends JPanel implements Observateur {
     // Méthode appelée quand l'état du plateau change
     @Override
     public void seMettreAJour(Observable o) {
-        char[][] etatPlateau = partie.getEtatPlateau();
-        for (int i = 0; i < boutons.length; i++) {
-            for (int j = 0; j < boutons[i].length; j++) {
-                if (etatPlateau[i][j] == '.')
-                    boutons[i][j].setIcon(null);
-                else
-                    boutons[i][j].setIcon(ServiceImages.getIconePourSymbole(etatPlateau[i][j]));
+        SwingUtilities.invokeLater(() -> {
+            char[][] etatPlateau = partie.getEtatPlateau();
+            for (int i = 0; i < boutons.length; i++) {
+                for (int j = 0; j < boutons[i].length; j++) {
+                    char symbole = etatPlateau[i][j];
+                    if (symbole == '.') {
+                        boutons[i][j].setIcon(null);
+                        boutons[i][j].setEnabled(true);
+                    } else {
+                        boutons[i][j].setIcon(ServiceImages.getIconePourSymbole(symbole));
+                        boutons[i][j].setEnabled(false);
+                    }
+                }
             }
-        }
-        this.repaint();
+            this.repaint();
+        });
     }
 }
